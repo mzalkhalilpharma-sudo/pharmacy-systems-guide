@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; }
     header {
       background: var(--primary); color: #fff; padding: 18px 20px;
       border-radius: 12px; margin-bottom: 16px; display: flex;
@@ -46,63 +46,68 @@
       background: var(--card); border-radius: 12px; padding: 20px;
       border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    .sys-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+    .sys-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
     .badge {
-      background: #e0f2fe; color: #0369a1; padding: 6px 12px;
-      border-radius: 8px; font-weight: bold; font-size: 0.9rem;
+      background: #e0f2fe; color: #0369a1; padding: 8px 14px;
+      border-radius: 8px; font-weight: bold; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 6px;
     }
+    .badge a {
+      color: #0369a1; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .badge a:hover { color: #0c4a6e; }
     .rules-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px; margin-bottom: 22px;
+      gap: 12px; margin-bottom: 24px;
     }
     .rule-card {
       background: #f8fafc; border: 1px solid var(--border);
       border-right: 4px solid var(--accent); padding: 12px; border-radius: 8px;
     }
     .rule-card.warn { background: var(--warn-bg); border-right-color: var(--warn-border); }
-    .rule-card.full-width { grid-column: 1 / -1; }
     .rule-title { font-weight: bold; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
     .rule-val { font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
-    .template-box {
-      background: #ffffff; border: 1px dashed #cbd5e1; padding: 10px;
-      border-radius: 6px; margin-top: 8px; font-size: 0.88rem;
-      white-space: pre-line; color: #334155;
-    }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .copy-btn {
       background: var(--primary); color: #fff; border: none;
-      padding: 6px 12px; border-radius: 6px; cursor: pointer;
-      font-size: 0.82rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+      font-size: 0.8rem; font-weight: 600; margin-top: 6px;
     }
-    .copy-btn.secondary { background: var(--accent); }
-    .action-item {
-      border: 1px solid var(--border); border-radius: 10px;
-      margin-bottom: 10px; overflow: hidden;
+    /* أزرار الإجراءات السبعة */
+    .action-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 2px solid var(--border);
     }
-    .action-header {
-      background: #f1f5f9; padding: 14px 16px; font-weight: bold;
-      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    .action-btn {
+      background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      font-weight: 700; font-size: 0.9rem; transition: 0.15s;
     }
-    .action-header:hover { background: #e2e8f0; }
-    .action-body { display: none; padding: 16px; background: #fff; }
-    .action-item.open .action-body { display: block; }
+    .action-btn:hover { background: #e2e8f0; }
+    .action-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .action-btn.empty { opacity: 0.55; }
+    .steps-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px; min-height: 120px;
+    }
     .step-row {
       display: flex; flex-direction: column; gap: 10px;
       padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dashed var(--border);
     }
     .step-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .step-num {
-      display: inline-block; background: var(--accent); color: #fff;
+      display: inline-block; background: var(--primary); color: #fff;
       width: 26px; height: 26px; text-align: center; line-height: 26px;
-      border-radius: 50%; font-weight: bold; margin-left: 8px;
+      border-radius: 50%; font-weight: bold; margin-left: 8px; font-size: 0.85rem;
     }
     .step-media {
-      max-width: 100%; max-height: 360px; border-radius: 8px;
+      max-width: 100%; max-height: 380px; border-radius: 8px;
       border: 1px solid var(--border); cursor: zoom-in; object-fit: contain;
       background: #000;
     }
     .status-msg {
-      text-align: center; padding: 30px; color: var(--muted); font-weight: bold;
+      text-align: center; padding: 24px; color: var(--muted); font-weight: bold;
     }
     #lightbox {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
@@ -116,10 +121,10 @@
 <div class="container">
   <header>
     <h1>⚡ دليل سيستمز الموافقات الطبية</h1>
-    <span style="font-size:0.85rem; opacity:0.9;">اختر الشركة لعرض القواعد وخطوات السيستم</span>
+    <span style="font-size:0.85rem; opacity:0.9;">اختر الشركة لعرض القواعد وخطوات العمل</span>
   </header>
 
-  <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث باسم الشركة أو السيستم (مثال: ALICO, Globemed, I-Care...)" />
+  <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث باسم الشركة أو السيستم (مثال: ALICO, Globemed, AXA...)" />
   <div id="companyPills" class="company-pills"></div>
   <div id="contentArea"><div class="status-msg">⏳ جاري تحميل البيانات من Google Sheets...</div></div>
 
@@ -134,21 +139,20 @@
   const COMPANIES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8qqxKW3Wm_KaykWnDGtGrv4sCLxSPt_YBx-4P26MruntZQA22KJ0puGU0Beb14hI0x5Y5ZS8NsdiY/pub?gid=0&single=true&output=csv";
   const STEPS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8qqxKW3Wm_KaykWnDGtGrv4sCLxSPt_YBx-4P26MruntZQA22KJ0puGU0Beb14hI0x5Y5ZS8NsdiY/pub?gid=1506865650&single=true&output=csv";
 
-  const DEFAULT_PRICE_TEMPLATE = `السادة فريق الموافقات بشركة {{COMPANY}}،
-تحية طيبة وبعد،،
-
-برجاء التكرم بتعديل سعر الصنف التالي على السيستم طبقاً للتسعيرة الجبرية المحدثة:
-- اسم الصنف: 
-- السعر المسجل على السيستم: 
-- السعر الصحيح المطلوب: 
-- رقم الموافقة / الكليم: 
-
-مرفق صورة العبوة موضحاً بها السعر الجديد.
-وتفضلوا بقبول فائق الاحترام،،
-صيدليات خليل`;
+  const ACTION_BUTTONS = [
+    { title: "فتح السيستم", icon: "🔑" },
+    { title: "الإدخال", icon: "📝" },
+    { title: "الإلغاء", icon: "❌" },
+    { title: "التعديل", icon: "✏️" },
+    { title: "سحب موافقة", icon: "✅" },
+    { title: "سحب علاج شهري", icon: "🔄" },
+    { title: "حلول شائعة", icon: "💡" }
+  ];
 
   let companiesData = [];
   let stepsData = [];
+  let currentCompany = null;
+  let currentAction = ACTION_BUTTONS[0].title;
 
   function parseCSV(text) {
     const rows = [];
@@ -177,9 +181,13 @@
     const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
     return rows.slice(1).map(r => {
       const obj = {};
-      headers.forEach((h, idx) => obj[h] = r[idx] || '');
+      headers.forEach((h, idx) => obj[h] = (r[idx] || '').trim());
       return obj;
     });
+  }
+
+  function norm(str) {
+    return (str || '').toString().trim().toLowerCase();
   }
 
   async function init() {
@@ -189,7 +197,7 @@
         fetch(COMPANIES_CSV_URL + cacheBust),
         fetch(STEPS_CSV_URL + cacheBust)
       ]);
-      companiesData = parseCSV(await cRes.text());
+      companiesData = parseCSV(await cRes.text()).filter(c => c.Company_Name);
       stepsData = parseCSV(await sRes.text());
 
       if (!companiesData.length) {
@@ -214,6 +222,16 @@
     ).join('');
   }
 
+  function formatSystemBadge(label, name, url) {
+    if (!name) return `<span class="badge">${label}: -</span>`;
+    const cleanUrl = (url || '').trim();
+    const hasLink = cleanUrl && (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://'));
+    if (hasLink) {
+      return `<span class="badge">${label}: <a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" title="اضغط لفتح السيستم">${name} ↗</a></span>`;
+    }
+    return `<span class="badge">${label}: ${name}</span>`;
+  }
+
   function copyFromData(btn) {
     const txt = decodeURIComponent(btn.getAttribute('data-copy'));
     navigator.clipboard.writeText(txt);
@@ -227,62 +245,90 @@
     document.getElementById('lightbox').style.display = 'flex';
   }
 
+  function getStepsForCompany(comp) {
+    const compName = norm(comp.Company_Name);
+    const sysName = norm(comp.Approval_System);
+
+    // 1. الأولوية للخطوات المسجلة باسم الشركة تحديداً
+    let matched = stepsData.filter(s => norm(s.Company_Name) === compName);
+
+    // 2. إن لم توجد خطوات خاصة بالشركة، ابحث بالخطوات العامة (ALL) لنفس السيستم أو بدون شركة محددة
+    if (!matched.length && sysName) {
+      matched = stepsData.filter(s =>
+        (!s.Company_Name || norm(s.Company_Name) === 'all') &&
+        norm(s.System_Name) === sysName
+      );
+    }
+    return matched;
+  }
+
+  function selectAction(actionTitle) {
+    currentAction = actionTitle;
+    renderActionSection();
+  }
+
+  function renderActionSection() {
+    if (!currentCompany) return;
+    const companySteps = getStepsForCompany(currentCompany);
+
+    const tabsHtml = ACTION_BUTTONS.map(btn => {
+      const count = companySteps.filter(s => norm(s.Action_Title) === norm(btn.title)).length;
+      const isActive = norm(currentAction) === norm(btn.title);
+      return `
+        <button class="action-btn ${isActive ? 'active' : ''} ${count === 0 ? 'empty' : ''}"
+                onclick="selectAction('${btn.title}')">
+          ${btn.icon} ${btn.title} ${count > 0 ? `(${count})` : ''}
+        </button>
+      `;
+    }).join('');
+
+    const activeSteps = companySteps
+      .filter(s => norm(s.Action_Title) === norm(currentAction))
+      .sort((a, b) => Number(a.Step_Order || 0) - Number(b.Step_Order || 0));
+
+    let stepsHtml = '';
+    if (activeSteps.length) {
+      stepsHtml = activeSteps.map((st, i) => {
+        const media = (st.Media_URL || '').trim();
+        const hasValidMedia = media && media.startsWith('http') && !media.includes('example.com');
+        return `
+          <div class="step-row">
+            <div><span class="step-num">${st.Step_Order || (i + 1)}</span> <strong>${st.Step_Text}</strong></div>
+            ${hasValidMedia ? `<img class="step-media" src="${media}" alt="خطوة ${st.Step_Order}" onclick="openLightbox('${media}')" />` : ''}
+          </div>
+        `;
+      }).join('');
+    } else {
+      stepsHtml = `<div class="status-msg" style="padding:16px;">لا توجد خطوات مضافة لبند "<strong>${currentAction}</strong>" لشركة <strong>${currentCompany.Company_Name}</strong> بعد.</div>`;
+    }
+
+    document.getElementById('actionTabsContainer').innerHTML = tabsHtml;
+    document.getElementById('stepsContainer').innerHTML = stepsHtml;
+  }
+
   function selectCompany(name) {
     document.querySelectorAll('.pill').forEach(p => {
       p.classList.toggle('active', p.dataset.name === name);
     });
     const comp = companiesData.find(c => c.Company_Name === name);
     if (!comp) return;
+    currentCompany = comp;
 
-    const emailBody = (comp.Price_Email_Template && comp.Price_Email_Template.trim())
-      ? comp.Price_Email_Template
-      : DEFAULT_PRICE_TEMPLATE.replace('{{COMPANY}}', comp.Company_Name);
-
-    const sysSteps = stepsData.filter(s =>
-      s.System_Name && comp.Approval_System &&
-      s.System_Name.trim().toLowerCase() === comp.Approval_System.trim().toLowerCase()
+    // اختيار أول زر يحتوي على خطوات تلقائياً إن وجد
+    const companySteps = getStepsForCompany(comp);
+    const firstWithSteps = ACTION_BUTTONS.find(b =>
+      companySteps.some(s => norm(s.Action_Title) === norm(b.title))
     );
+    currentAction = firstWithSteps ? firstWithSteps.title : ACTION_BUTTONS[0].title;
 
-    const grouped = {};
-    sysSteps.forEach(s => {
-      const actionKey = s.Action_Title || 'خطوات عامة';
-      if (!grouped[actionKey]) grouped[actionKey] = [];
-      grouped[actionKey].push(s);
-    });
-
-    let actionsHtml = Object.keys(grouped).map((title, idx) => {
-      const rows = grouped[title]
-        .sort((a, b) => Number(a.Step_Order) - Number(b.Step_Order))
-        .map(st => {
-          const hasValidMedia = st.Media_URL && st.Media_URL.startsWith('http') && !st.Media_URL.includes('example.com');
-          return `
-            <div class="step-row">
-              <div><span class="step-num">${st.Step_Order}</span> <strong>${st.Step_Text}</strong></div>
-              ${hasValidMedia ? `<img class="step-media" src="${st.Media_URL}" alt="خطوة ${st.Step_Order}" onclick="openLightbox('${st.Media_URL}')" />` : ''}
-            </div>
-          `;
-        }).join('');
-      return `
-        <div class="action-item ${idx === 0 ? 'open' : ''}">
-          <div class="action-header" onclick="this.parentElement.classList.toggle('open')">
-            <span>📌 ${title}</span>
-            <span>▼</span>
-          </div>
-          <div class="action-body">${rows}</div>
-        </div>
-      `;
-    }).join('');
-
-    if (!actionsHtml) {
-      actionsHtml = `<p style="color:var(--muted)">لم يتم إضافة خطوات مصورة لسيستم (${comp.Approval_System || 'غير محدد'}) بعد.</p>`;
-    }
+    const hasEmail = comp.Price_Email && comp.Price_Email.trim() && !comp.Price_Email.includes('example.com');
 
     document.getElementById('contentArea').innerHTML = `
       <div class="panel">
         <h2 style="margin:0;">🏢 ${comp.Company_Name}</h2>
         <div class="sys-badges">
-          <span class="badge">💻 سيستم الإدخال: ${comp.Approval_System || '-'}</span>
-          <span class="badge">🧾 سيستم سحب الروشتات: ${comp.Dispensing_System || '-'}</span>
+          ${formatSystemBadge('💻 سيستم الموافقات', comp.Approval_System, comp.Approval_System_URL)}
+          ${formatSystemBadge('🧾 سيستم سحب الروشتة', comp.Dispensing_System, comp.Dispensing_System_URL)}
         </div>
 
         <div class="rules-grid">
@@ -292,28 +338,30 @@
           <div class="rule-card warn"><div class="rule-title">📸 متى يتم تصوير البطاقة</div><div class="rule-val">${comp.ID_Photo_Rule || '-'}</div></div>
           <div class="rule-card"><div class="rule-title">📝 سياسة الاعتداد بالملاحظات</div><div class="rule-val">${comp.Notes_Policy || '-'}</div></div>
           <div class="rule-card"><div class="rule-title">🖨️ الأوراق المطلوب طباعتها</div><div class="rule-val">${comp.Required_Prints || '-'}</div></div>
-          <div class="rule-card full-width">
-            <div class="rule-title">📧 ميل تعديل السعر والصيغة الجاهزة</div>
-            <div class="rule-val">${comp.Price_Email || 'لم يُحدد إيميل بعد'}</div>
-            <div class="template-box">${emailBody}</div>
-            <div class="btn-group">
-              ${comp.Price_Email ? `<button class="copy-btn" data-copy="${encodeURIComponent(comp.Price_Email)}" onclick="copyFromData(this)">📋 نسخ الإيميل</button>` : ''}
-              <button class="copy-btn secondary" data-copy="${encodeURIComponent(emailBody)}" onclick="copyFromData(this)">✉️ نسخ صيغة الميل</button>
+          ${hasEmail ? `
+            <div class="rule-card">
+              <div class="rule-title">📧 ميل تعديل السعر</div>
+              <div class="rule-val">${comp.Price_Email}</div>
+              <button class="copy-btn" data-copy="${encodeURIComponent(comp.Price_Email)}" onclick="copyFromData(this)">📋 نسخ الإيميل</button>
             </div>
-          </div>
+          ` : ''}
         </div>
 
-        <h3 style="margin-bottom:12px;">🛠️ خطوات العمل على سيستم (${comp.Approval_System || '-'})</h3>
-        ${actionsHtml}
+        <h3 style="margin-bottom:12px;">🛠️ خطوات العمل والتشغيل (${comp.Company_Name})</h3>
+        <div id="actionTabsContainer" class="action-tabs"></div>
+        <div id="stepsContainer" class="steps-box"></div>
       </div>
     `;
+
+    renderActionSection();
   }
 
   document.getElementById('searchInput').addEventListener('input', (e) => {
     const q = e.target.value.toLowerCase();
     const filtered = companiesData.filter(c =>
       (c.Company_Name && c.Company_Name.toLowerCase().includes(q)) ||
-      (c.Approval_System && c.Approval_System.toLowerCase().includes(q))
+      (c.Approval_System && c.Approval_System.toLowerCase().includes(q)) ||
+      (c.Dispensing_System && c.Dispensing_System.toLowerCase().includes(q))
     );
     renderPills(filtered);
     if (filtered.length === 1) selectCompany(filtered[0].Company_Name);
